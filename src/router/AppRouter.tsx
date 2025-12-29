@@ -1,7 +1,10 @@
 import { Route, Routes } from 'react-router-dom'
 import { ProtectedRoute } from './ProtectedRoute'
-import { HomePage } from '../pages/HomePage'
 import { LoginPage } from '../pages/LoginPage'
+import { MainLayout } from '../components/layout/MainLayout'
+import { HomePage } from '../pages/HomePage'
+import { PosPage } from '../pages/PosPage'
+import { ProductsPage } from '../pages/ProductsPage'
 
 export const AppRouter = () => {
   return (
@@ -11,10 +14,14 @@ export const AppRouter = () => {
         path="/"
         element={
           <ProtectedRoute>
-            <HomePage />
+            <MainLayout />
           </ProtectedRoute>
         }
-      />
+      >
+        <Route index element={<HomePage />} />
+        <Route path="pos" element={<PosPage />} />
+        <Route path="products" element={<ProductsPage />} />
+      </Route>
     </Routes>
   )
 }

@@ -1,22 +1,30 @@
-import { api } from '../../../lib/api'
+// src/features/auth/services/auth.service.ts
+
+import { api } from "../../../lib/api";
 
 type LoginPayload = {
-  email: string
-  password: string
-}
+  email: string;
+  password: string;
+};
 
-type LoginResponse = {
-  token: string
-  user: Record<string, unknown>
-}
+// 1. Definimos el tipo de respuesta que REALMENTE envía el backend
+type BackendLoginResponse = {
+  accessToken: string; // <-- El nombre correcto
+  user: Record<string, unknown>;
+};
 
 export const loginRequest = async ({ email, password }: LoginPayload) => {
-  const { data } = await api.post<LoginResponse>('/auth/login', {
+  // 2. Le decimos a 'api.post' que esperamos la respuesta del backend
+  const { data } = await api.post<BackendLoginResponse>("/auth/login", {
     email,
     password,
-  })
+  });
 
-  return data
-}
-
-
+  // 3. ¡ESTA ES LA TRADUCCIÓN!
+  // Devolvemos el objeto que el resto de la app (el store) espera,
+  // mapeando 'accessToken' a 'token'.
+  return {
+    token: data.accessToken,
+    user: data.user,
+  };
+};
